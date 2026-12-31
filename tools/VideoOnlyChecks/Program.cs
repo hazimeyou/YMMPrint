@@ -29,7 +29,7 @@ internal static class Program
             || !Path.IsPathFullyQualified(sdk) || !Path.IsPathFullyQualified(directory)
             || !Path.IsPathFullyQualified(output) || !Directory.Exists(Path.GetDirectoryName(output))
             || !output.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase)
-            || repository is not ("YMMPrint" or "YMMPrint-Public"))
+            || repository != "YMMPrint")
             throw new ArgumentException("Expected absolute SDK, package and unused PDF paths plus the repository name.");
         var rgb = Path.ChangeExtension(output, "rgb.pdf");
         if (Path.Exists(output) || Path.Exists(rgb)) throw new IOException("Use new output paths");
@@ -105,8 +105,8 @@ internal static class Program
             return values[1]!;
         }
         int Compare(string installed) =>
-            (int)version.GetMethod("CompareTo")!.Invoke(Parse("0.1.0"), [Parse(installed)])!;
-        if (Compare("0.0.1-rc.1") <= 0) throw new InvalidDataException("Stable update would be missed");
-        Console.WriteLine($"PASS {url} {string.Join('-', expected)}, 0.1.0 vs same-base rc: {Compare("0.1.0-rc.1")}, vs 0.0.1-rc.1: {Compare("0.0.1-rc.1")}");
+            (int)version.GetMethod("CompareTo")!.Invoke(Parse("0.1.1"), [Parse(installed)])!;
+        if (Compare("0.1.0") <= 0 || Compare("0.0.1-rc.1") <= 0) throw new InvalidDataException("Stable update would be missed");
+        Console.WriteLine($"PASS {url} {string.Join('-', expected)}, 0.1.1 vs 0.1.0: {Compare("0.1.0")}, vs same-base rc: {Compare("0.1.1-rc.1")}, vs 0.0.1-rc.1: {Compare("0.0.1-rc.1")}");
     }
 }

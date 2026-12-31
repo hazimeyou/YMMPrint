@@ -8,7 +8,7 @@ YMM4 の動画出力で受け取ったフレームを、指定順に画像 PDF �
 
 Windows x64 向けです。YMM4 Lite 4.57.0.1（.NET 10）と 4.58.0.0（.NET 11）には同じパッケージを使います。[確認した範囲と制約](#動作確認と注意点)もお読みください。
 
-[リリース一覧](https://github.com/hazimeyou/YMMPrint-Public/releases)で公開中の版を選び、`YMMPrint.ymme` と `SHA256SUMS.txt` を入手します。公開版が表示されない場合は、公開までお待ちください。PowerShell で `Get-FileHash .\YMMPrint.ymme -Algorithm SHA256` を実行し、一覧の同名行と一致しなければ導入を中止してください。
+[リリース一覧](https://github.com/hazimeyou/YMMPrint/releases)で公開中の版を選び、`YMMPrint.ymme` と `SHA256SUMS.txt` を入手します。公開版が表示されない場合は、公開までお待ちください。配布先の変更前に入手した試験版からは、更新通知に頼らず、この一覧から手動で更新してください。PowerShell で `Get-FileHash .\YMMPrint.ymme -Algorithm SHA256` を実行し、一覧の同名行と一致しなければ導入を中止してください。
 
 [利用ガイド](GUIDE.ja.txt) と [YMM4 公式の導入手順](https://manjubox.net/ymm4/faq/plugin/how_to_use/) を参照してください。ビルド用のフォルダーを丸ごと YMM4 にコピーしないでください。
 
@@ -129,4 +129,4 @@ foreach ($entry in $files) {
 
 ## ライセンス
 
-YMMPrint 本体は [MIT License](LICENSE) です。著作権表示・許諾文と [第三者ライセンス・通知](licenses/) を保ってください。言語コード生成元の MIT 表示は [Generator-MIT.txt](licenses/Generator-MIT.txt) にあります。[利用ガイド](GUIDE.ja.txt) の第三者権利表示も参照してください。
+YMMPrint 本体は [MIT License](LICENSE) です。同梱ライブラリとコード生成ツールの [第三者ライセンス・通知](licenses/) は、配布物の同名フォルダーにまとめています。再配布の際は、著作権表示、許諾文、第三者通知と [利用ガイド](GUIDE.ja.txt) の権利表示を保持してください。

@@ -8,7 +8,7 @@ Turn selected frames from a YukkuriMovieMaker 4 export into a PDF, one frame per
 
 Use the same package for YMM4 Lite 4.57.0.1 (.NET 10) and 4.58.0.0 (.NET 11) on Windows x64. See [compatibility and limitations](#print-and-compatibility).
 
-1. Get `YMMPrint.ymme` and `SHA256SUMS.txt` from the same [published release](https://github.com/hazimeyou/YMMPrint-Public/releases). If no release is listed, wait for publication. In PowerShell run `Get-FileHash .\YMMPrint.ymme -Algorithm SHA256` and compare it with the YMMPrint.ymme line. Stop if the hashes differ. The source archive is for developers.
+1. Get `YMMPrint.ymme` and `SHA256SUMS.txt` from the same [published release](https://github.com/hazimeyou/YMMPrint/releases). If no release is listed, wait for publication. If you installed a test build before the repository was renamed, update manually from this page. In PowerShell run `Get-FileHash .\YMMPrint.ymme -Algorithm SHA256` and compare it with the YMMPrint.ymme line. Stop if the hashes differ. The source archive is for developers.
 2. Save your work and close YMM4. When upgrading, back up the old dedicated plugin folder outside YMM4's search path. Do not mix versions or copy old DLLs, including PdfSharp.WPFonts.dll, into the new folder. Stop if project data or other plugins share that folder.
 3. Check which YMM4 installation handles YMMe files. Follow the [official installation instructions](https://manjubox.net/ymm4/faq/plugin/how_to_use/). Install one copy. Look for a single **YMMPrint PDF** entry in video output. To roll back, close YMM4 and move only the new dedicated folder out of the search path before restoring your backup.
 
@@ -61,4 +61,4 @@ Use Windows x64, .NET SDK 10.0.404 and the official Lite references described in
 
 ## License
 
-YMMPrint is available under the [MIT License](LICENSE). Preserve its copyright and license text and the [third-party notices](licenses/). The SDK, YMM4, project assets and fonts have separate terms. Test-only tools are listed in [the CI requirements](tools/PrintQuality/requirements-ci.txt). They are not part of the plugin package.
+YMMPrint is available under the [MIT License](LICENSE). The [third-party licenses and notices](licenses/) for the bundled libraries and code generator are also included in the package under `licenses/`. When redistributing, retain the copyright notices, permission notices, license terms and credits in the [user guide](GUIDE.ja.txt). The SDK, YMM4, project assets and fonts have separate terms. Test-only tools are listed in [the CI requirements](tools/PrintQuality/requirements-ci.txt). They are not part of the plugin package.

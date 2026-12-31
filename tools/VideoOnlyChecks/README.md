@@ -2,7 +2,7 @@
 
 Windows x64 で展開済みの同じ配布物を使います。通常は `scripts/build-package.ps1` から実行します。YMM4 本体を起動せず、実際の SDK インターフェイスから WPF 設定パネルと動画ライターを呼び出します。テスト専用の書き込み可能な空ディレクトリを用意してください。元の原稿や既存 PDF は不要です。
 
-Use one verified, extracted package for both runs on Windows x64. Build `VideoOnlyChecks.csproj` in Release with the pinned SDK. Pass absolute paths to the matching SDK directory, the extracted plugin directory containing `ToolProbe.dll` and a **new** PDF in a disposable test directory. The final argument must match the selected repository name, either `YMMPrint` or `YMMPrint-Public`.
+Use one verified, extracted package for both runs on Windows x64. Build `VideoOnlyChecks.csproj` in Release with the pinned SDK. Pass absolute paths to the matching SDK directory, the extracted plugin directory containing `ToolProbe.dll` and a **new** PDF in a disposable test directory. The final argument must match the selected repository name, `YMMPrint`.
 
 | SDK | Desktop runtime | dotnet option |
 | --- | --- | --- |
