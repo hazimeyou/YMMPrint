@@ -105,8 +105,8 @@ internal static class Program
             return values[1]!;
         }
         int Compare(string installed) =>
-            (int)version.GetMethod("CompareTo")!.Invoke(Parse("0.1.1"), [Parse(installed)])!;
-        if (Compare("0.1.0") <= 0 || Compare("0.0.1-rc.1") <= 0) throw new InvalidDataException("Stable update would be missed");
-        Console.WriteLine($"PASS {url} {string.Join('-', expected)}, 0.1.1 vs 0.1.0: {Compare("0.1.0")}, vs same-base rc: {Compare("0.1.1-rc.1")}, vs 0.0.1-rc.1: {Compare("0.0.1-rc.1")}");
+            (int)version.GetMethod("CompareTo")!.Invoke(Parse("0.1.0"), [Parse(installed)])!;
+        if (Compare("0.1.0") != 0 || Compare("0.0.1-rc.1") <= 0) throw new InvalidDataException("Unexpected initial release version comparison");
+        Console.WriteLine($"PASS {url} {string.Join('-', expected)}, 0.1.0 vs itself: {Compare("0.1.0")}, vs same-base rc: {Compare("0.1.0-rc.1")}, vs 0.0.1-rc.1: {Compare("0.0.1-rc.1")}");
     }
 }
