@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Only the video writer ships. -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>0.0.0-rehearsal</Version>
+    <RootNamespace>YmmPrint.ToolProbe</RootNamespace>
+    <!-- Keep symbols locally, without embedding the build user's PDB path in the distributed DLL. -->
+    <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildProjectDirectory)=/_/ToolProbe</PathMap>
+    <PlatformTarget>x64</PlatformTarget>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Localization/*.cs;VideoPdfPanel.cs;VideoPdfWindows.cs;PageBook.cs;VideoPdfPages.cs" />
+    <Compile Include="Distribution.cs;VideoPdfPlugin.cs;VideoPdfModel.cs;VideoPdfCapture.cs;VideoExportSession.cs" />
+    <Compile Include="FrameSelection.cs;PdfOutputPolicy.cs;PdfFileStamp.cs;PdfExport.cs;StreamingPdfWriter.cs;K100BlackConverter.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="YukkuriMovieMaker.Plugin" HintPath="$(YmmDir)\YukkuriMovieMaker.Plugin.dll" Private="false" />
+    <Reference Include="YukkuriMovieMaker.Controls" HintPath="$(YmmDir)\YukkuriMovieMaker.Controls.dll" Private="false" />
+    <Reference Include="YukkuriMovieMaker" HintPath="$(YmmDir)\YukkuriMovieMaker.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.0" />
+    <PackageReference Include="PDFsharp" Version="6.2.2" />
+    <PackageReference Include="SkiaSharp" Version="3.119.2" />
+  </ItemGroup>
+</Project>

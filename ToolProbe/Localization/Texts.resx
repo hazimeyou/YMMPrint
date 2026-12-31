@@ -1,0 +1,161 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+<data name="CurrentCulture" xml:space="preserve"><value>ja-jp</value></data>
+<data name="PluginName" xml:space="preserve"><value>YMMPrint PDF</value></data>
+<data name="Frames" xml:space="preserve"><value>PDFにするフレーム</value></data>
+<data name="FramesExample" xml:space="preserve"><value>先頭は出力範囲の 0。56 枚は 0-55、逆順・重複は 2,0,2 のように指定します。</value></data>
+<data name="FrameHelp" xml:space="preserve"><value>出力範囲の全フレームは *、個別指定はカンマ区切りです。YMM の終了位置は含まず、0-55 の場合は 55 を含みます。</value></data>
+<data name="Count" xml:space="preserve"><value>{0} ページ</value></data>
+<data name="OnePage" xml:space="preserve"><value>1 ページ</value></data>
+<data name="InvalidFrames" xml:space="preserve"><value>フレーム番号を半角数字で入力してください。例：0,1-3,0</value></data>
+<data name="FrameLimit" xml:space="preserve"><value>フレーム番号またはページ数が大きすぎます。範囲を短くしてください。</value></data>
+<data name="Placement" xml:space="preserve"><value>画像の配置</value></data>
+<data name="Fit" xml:space="preserve"><value>全体を収める（Fit）</value></data>
+<data name="Fill" xml:space="preserve"><value>全面に配置する（Fill）</value></data>
+<data name="FitHelp" xml:space="preserve"><value>縦横比を保ちます。余白ができる場合があります。</value></data>
+<data name="FillHelp" xml:space="preserve"><value>縦横比を保ち、はみ出す部分を中央基準で切り取ります。</value></data>
+<data name="Ink" xml:space="preserve"><value>完全な黒だけを K100 に変換</value></data>
+<data name="InkHelp" xml:space="preserve"><value>不透明なRGB（0, 0, 0）のみを黒インキ100%にします。他の色はRGBのままです。</value></data>
+<data name="Memory" xml:space="preserve"><value>多ページでは一時領域とメモリにご注意ください。</value></data>
+<data name="Guide" xml:space="preserve"><value>自動再生をオフにして「出力」を押してください。</value></data>
+<data name="Save" xml:space="preserve"><value>PDFを保存</value></data>
+<data name="Discard" xml:space="preserve"><value>取得データを破棄</value></data>
+<data name="RetryCleanup" xml:space="preserve"><value>一時データの削除を再試行</value></data>
+<data name="Cancel" xml:space="preserve"><value>保存を中止</value></data>
+<data name="Confirm" xml:space="preserve"><value>取得したページを破棄しますか？</value></data>
+<data name="SourceMissing" xml:space="preserve"><value>出力元を確認できません。対象のタイムラインでYMMPrint PDFの設定を開き直してください。</value></data>
+<data name="WrongProject" xml:space="preserve"><value>取得元のプロジェクトで設定画面を開き直してください。</value></data>
+<data name="Project" xml:space="preserve"><value>取得元：{0}</value></data>
+<data name="Pending" xml:space="preserve"><value>前回の取得データを保存または破棄してください。削除に失敗した場合は再試行してください。</value></data>
+<data name="Busy" xml:space="preserve"><value>別のPDF処理が実行中です。終了後に再試行してください。</value></data>
+<data name="Saving" xml:space="preserve"><value>PDFを保存しています…</value></data>
+<data name="Cancelled" xml:space="preserve"><value>保存を中止しました。再保存または破棄できます。</value></data>
+<data name="Collision" xml:space="preserve"><value>同名のファイルまたはフォルダーは上書きできません。保存先が空いたら再保存できます。別名で保存するには「取得データを破棄」後、動画出力をやり直してください。</value></data>
+<data name="SaveError" xml:space="preserve"><value>PDFを保存できませんでした。保存先と空き容量を確認し、再試行してください。</value></data>
+<data name="Storage" xml:space="preserve"><value>空き容量が不足しています。保存先と一時フォルダーの空き容量を確認してください。</value></data>
+<data name="Access" xml:space="preserve"><value>書き込みが許可されていません。保存先と一時フォルダーの権限を確認してください。</value></data>
+<data name="InvalidData" xml:space="preserve"><value>画像またはPDFの検証に失敗しました。取得データを破棄し、もう一度出力してください。</value></data>
+<data name="Discarded" xml:space="preserve"><value>取得データを破棄しました。</value></data>
+<data name="Saved" xml:space="preserve"><value>PDFを保存しました。</value></data>
+<data name="Failed" xml:space="preserve"><value>取得失敗：{0}</value></data>
+<data name="Ready" xml:space="preserve"><value>動画出力が成功した場合だけ続行し、中止した場合は破棄してください。</value></data>
+<data name="Receiving" xml:space="preserve"><value>フレームを取得しています…</value></data>
+<data name="Cleanup" xml:space="preserve"><value>一時データの削除に失敗しました。削除を再試行してください。</value></data>
+<data name="PdfCleanup" xml:space="preserve"><value>保存先に一時PDFが残っています。出力後に .YMMPrint-*.tmp を確認してください。</value></data>
+<data name="ImageSize" xml:space="preserve"><value>画像サイズが無効です。上限は32メガピクセルです。</value></data>
+<data name="Summary" xml:space="preserve"><value>{0}ページ／{1}／K100 {2}</value></data>
+<data name="On" xml:space="preserve"><value>有効</value></data>
+<data name="Off" xml:space="preserve"><value>無効</value></data>
+<data name="Destination" xml:space="preserve"><value>保存先：{0}</value></data>
+<data name="Closed" xml:space="preserve"><value>この取得処理は終了しています。</value></data>
+<data name="FrameSize" xml:space="preserve"><value>BGRAフレームのサイズが一致しません。</value></data>
+<data name="Encode" xml:space="preserve"><value>一時画像を作成できません。空き容量と書き込み権限を確認してください。</value></data>
+<data name="Incomplete" xml:space="preserve"><value>必要なフレームが届きませんでした（{0} フレーム受信）。先頭は 0 です。終点を除く範囲と中止の有無を確認してください。</value></data>
+<data name="NotReady" xml:space="preserve"><value>保存できるページがありません。</value></data>
+<data name="WaitDiscard" xml:space="preserve"><value>取得または保存が終わってから破棄してください。</value></data>
+<data name="InvalidPath" xml:space="preserve"><value>有効なPDFファイルの保存先を指定してください。拡張子は .pdf です。</value></data>
+<data name="NoDirectory" xml:space="preserve"><value>保存先フォルダーが見つかりません。</value></data>
+<data name="Exists" xml:space="preserve"><value>保存先を使用できません。フォルダー、リンク、読み取り専用、使用中のファイルを避けてください。</value></data>
+<data name="AllFrames" xml:space="preserve"><value>全範囲</value></data>
+<data name="AllHint" xml:space="preserve"><value>選択範囲の全フレームを取得します。全長 {0} フレームなら 0～{1} です。</value></data>
+<data name="OutOfRange" xml:space="preserve"><value>全長 {0} フレームの場合、最後は {1} です。範囲を直すか「全範囲」を選んでください。</value></data>
+<data name="Direct" xml:space="preserve"><value>PDFに直接保存</value></data>
+<data name="Manage" xml:space="preserve"><value>ページ管理に追加</value></data>
+<data name="DirectHelp" xml:space="preserve"><value>既存の PDF は、取得後に「上書き保存」を押した場合のみ置き換えます。</value></data>
+<data name="ManageHelp" xml:space="preserve"><value>動画出力の保存先は初回の候補です。配置と K100 はページ管理で全ページまとめて変更できます。</value></data>
+<data name="Automatic" xml:space="preserve"><value>全長を受信したら自動で保存または追加</value></data>
+<data name="AutoHelp" xml:space="preserve"><value>新規保存・追加では、全長受信後に動画出力を中止しても処理が進みます。部分出力・上書きは手動です。</value></data>
+<data name="ManualHelp" xml:space="preserve"><value>取得後、動画出力が成功したことを確認してから保存または追加します。</value></data>
+<data name="PartialRange" xml:space="preserve"><value>受信 {0} フレーム（設定時の全長 {1}）。部分出力と中止は自動判別できません。</value></data>
+<data name="Reopen" xml:space="preserve"><value>元のタイムラインで動画出力の設定を開き直してください。</value></data>
+<data name="AddPages" xml:space="preserve"><value>取得ページを追加</value></data>
+<data name="Added" xml:space="preserve"><value>{0} ページ追加しました（合計 {1} ページ）。</value></data>
+<data name="OpenBook" xml:space="preserve"><value>ページ管理を開く</value></data>
+<data name="BookTitle" xml:space="preserve"><value>YMMPrint ページ管理</value></data>
+<data name="BookLimit" xml:space="preserve"><value>ページ管理は一度に 100,000 ページまでです。保存済みのページを削除してください。</value></data>
+<data name="BookHelp" xml:space="preserve"><value>別のシーンからも追加できます。閉じても YMM4 の終了まで保持します。右の画像は配置前の原画です。</value></data>
+<data name="PageRow" xml:space="preserve"><value>{0}　{1} ／ 相対フレーム {2}</value></data>
+<data name="Dpi" xml:space="preserve"><value>{0:0.00} DPI</value></data>
+<data name="NoPreview" xml:space="preserve"><value>画像を表示できません</value></data>
+<data name="Up" xml:space="preserve"><value>上へ</value></data>
+<data name="Down" xml:space="preserve"><value>下へ</value></data>
+<data name="Remove" xml:space="preserve"><value>選択ページを削除</value></data>
+<data name="Clear" xml:space="preserve"><value>全ページを破棄</value></data>
+<data name="ConfirmClear" xml:space="preserve"><value>管理中の全ページを破棄しますか？ 保存済みの PDF は残ります。</value></data>
+<data name="BookSettings" xml:space="preserve"><value>全ページ共通の設定（最初に追加したときの設定を使用）</value></data>
+<data name="Folder" xml:space="preserve"><value>保存先フォルダー</value></data>
+<data name="Browse" xml:space="preserve"><value>参照…</value></data>
+<data name="Plan" xml:space="preserve"><value>保存するページ番号とファイル名（1 ページ目から）</value></data>
+<data name="PlanHelp" xml:space="preserve"><value>1 行に 1 ファイル。例：1-20=前編.pdf　全ページは *=全編.pdf。既存の PDF は保存開始前に個別に確認します。</value></data>
+<data name="PlanError" xml:space="preserve"><value>1 行に「開始-終了=名前.pdf」と入力してください。ページ番号、重複名、使用できない文字を確認してください。</value></data>
+<data name="SaveParts" xml:space="preserve"><value>指定したPDFを保存</value></data>
+<data name="BookConflict" xml:space="preserve"><value>同名のファイルまたはフォルダーを置き換えられません。保存先の状態と保存済みの行を確認してください。</value></data>
+<data name="Completed" xml:space="preserve"><value>保存済み：{0}</value></data>
+<data name="BookChanged" xml:space="preserve"><value>ページが変更されたため、全破棄を取りやめました。</value></data>
+<data name="OpenError" xml:space="preserve"><value>ページ管理を表示できません。動画出力の設定から開き直してください。</value></data>
+<data name="PickError" xml:space="preserve"><value>フォルダーを選択できません。パスを直接入力してください。</value></data>
+<data name="Clearing" xml:space="preserve"><value>一時画像を整理しています…</value></data>
+<data name="Replace" xml:space="preserve"><value>上書き保存</value></data>
+<data name="ConfirmReplace" xml:space="preserve"><value>保存先の PDF を置き換えます。動画出力の成功と保存先を確認してから「上書き保存」を押してください。</value></data>
+<data name="Recovery" xml:space="preserve"><value>元の PDF の退避先を確認してください：{0}</value></data>
+<data name="ReplaceConflict" xml:space="preserve"><value>元の PDF が変更されたか、使用中です。使用中なら閉じて再試行し、変更された場合は動画出力をやり直してください。</value></data>
+<data name="BookReplace" xml:space="preserve"><value>次の PDF を上書きしますか？「いいえ」を選ぶと今回の保存をすべて中止します。対象：{0}</value></data>
+</root>

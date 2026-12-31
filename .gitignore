@@ -1,0 +1,16 @@
+# Generated output and local YMM4 SDK references
+**/bin/
+**/obj/
+.vs/
+artifacts/
+__pycache__/
+*.user
+*.zip
+*.ymme
+*.ymmp
+*.ymmpx
+*.pdf
+*.dll
+*.exe
+*.pdb
+*.log

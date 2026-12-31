@@ -1,0 +1,161 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+<data name="CurrentCulture" xml:space="preserve"><value>en-us</value></data>
+<data name="PluginName" xml:space="preserve"><value>YMMPrint PDF</value></data>
+<data name="Frames" xml:space="preserve"><value>Frames to include</value></data>
+<data name="FramesExample" xml:space="preserve"><value>Frame 0 starts the export range. Use 0-55 for 56 pages or 2,0,2 to reorder and repeat.</value></data>
+<data name="FrameHelp" xml:space="preserve"><value>Use * for every frame delivered by YMM4, or comma-separated numbers. The YMM4 end position is exclusive.</value></data>
+<data name="Count" xml:space="preserve"><value>{0} pages</value></data>
+<data name="OnePage" xml:space="preserve"><value>1 page</value></data>
+<data name="InvalidFrames" xml:space="preserve"><value>Enter frame numbers using digits, commas and hyphens. Example: 0,1-3,0.</value></data>
+<data name="FrameLimit" xml:space="preserve"><value>Frame number or page count too large. Shorten the range.</value></data>
+<data name="Placement" xml:space="preserve"><value>Image placement</value></data>
+<data name="Fit" xml:space="preserve"><value>Fit entire image</value></data>
+<data name="Fill" xml:space="preserve"><value>Fill page</value></data>
+<data name="FitHelp" xml:space="preserve"><value>Keeps the aspect ratio. Margins may appear.</value></data>
+<data name="FillHelp" xml:space="preserve"><value>Keeps the aspect ratio and crops the edges around the center.</value></data>
+<data name="Ink" xml:space="preserve"><value>Convert pure black to K100 only</value></data>
+<data name="InkHelp" xml:space="preserve"><value>Only fully opaque RGB (0, 0, 0) becomes 100% black ink. Other colors stay RGB.</value></data>
+<data name="Memory" xml:space="preserve"><value>Large jobs need extra temporary storage and memory.</value></data>
+<data name="Guide" xml:space="preserve"><value>Turn off autoplay and start video export.</value></data>
+<data name="Save" xml:space="preserve"><value>Save PDF</value></data>
+<data name="Discard" xml:space="preserve"><value>Discard frames</value></data>
+<data name="RetryCleanup" xml:space="preserve"><value>Retry cleanup</value></data>
+<data name="Cancel" xml:space="preserve"><value>Cancel save</value></data>
+<data name="Confirm" xml:space="preserve"><value>Discard the captured pages?</value></data>
+<data name="SourceMissing" xml:space="preserve"><value>Cannot identify the timeline. Reopen YMMPrint PDF settings on the original timeline.</value></data>
+<data name="WrongProject" xml:space="preserve"><value>Reopen these settings in the original project.</value></data>
+<data name="Project" xml:space="preserve"><value>Source: {0}</value></data>
+<data name="Pending" xml:space="preserve"><value>Save or discard the previous capture first. If cleanup failed, retry it.</value></data>
+<data name="Busy" xml:space="preserve"><value>Another PDF job is running. Try again when it finishes.</value></data>
+<data name="Saving" xml:space="preserve"><value>Saving PDF…</value></data>
+<data name="Cancelled" xml:space="preserve"><value>Save canceled. You can save again or discard the frames.</value></data>
+<data name="Collision" xml:space="preserve"><value>A file or folder already uses this name. Retry when the path is free. To change the name, discard the frames and export again.</value></data>
+<data name="SaveError" xml:space="preserve"><value>Could not save the PDF. Check the destination and available space, then try again.</value></data>
+<data name="Storage" xml:space="preserve"><value>Disk full. Check free space in the destination and temporary folders.</value></data>
+<data name="Access" xml:space="preserve"><value>Write access denied. Check permissions for the destination and temporary folders.</value></data>
+<data name="InvalidData" xml:space="preserve"><value>Image or PDF validation failed. Discard the frames and export again.</value></data>
+<data name="Discarded" xml:space="preserve"><value>Captured frames discarded.</value></data>
+<data name="Saved" xml:space="preserve"><value>PDF saved.</value></data>
+<data name="Failed" xml:space="preserve"><value>Capture failed: {0}</value></data>
+<data name="Ready" xml:space="preserve"><value>Continue only after a successful video export. Discard canceled captures.</value></data>
+<data name="Receiving" xml:space="preserve"><value>Capturing frames…</value></data>
+<data name="Cleanup" xml:space="preserve"><value>Could not delete temporary images. Retry cleanup.</value></data>
+<data name="PdfCleanup" xml:space="preserve"><value>Temporary PDF files remain. Check the destination for .YMMPrint-*.tmp after export.</value></data>
+<data name="ImageSize" xml:space="preserve"><value>Invalid image size. The limit is 32 megapixels.</value></data>
+<data name="Summary" xml:space="preserve"><value>Pages: {0} · {1} · K100 {2}</value></data>
+<data name="On" xml:space="preserve"><value>on</value></data>
+<data name="Off" xml:space="preserve"><value>off</value></data>
+<data name="Destination" xml:space="preserve"><value>Destination: {0}</value></data>
+<data name="Closed" xml:space="preserve"><value>Frame capture has ended.</value></data>
+<data name="FrameSize" xml:space="preserve"><value>The BGRA frame size does not match.</value></data>
+<data name="Encode" xml:space="preserve"><value>Could not create a temporary image. Check disk space and write access.</value></data>
+<data name="Incomplete" xml:space="preserve"><value>Missing frames ({0} received). Count from 0, exclude the host end position and check for cancellation.</value></data>
+<data name="NotReady" xml:space="preserve"><value>No pages are ready to save.</value></data>
+<data name="WaitDiscard" xml:space="preserve"><value>Wait for capture or saving to finish before discarding.</value></data>
+<data name="InvalidPath" xml:space="preserve"><value>Choose a valid output path ending in .pdf.</value></data>
+<data name="NoDirectory" xml:space="preserve"><value>Destination folder not found.</value></data>
+<data name="Exists" xml:space="preserve"><value>Choose a writable PDF path. Avoid folders, links, read-only files and files in use.</value></data>
+<data name="AllFrames" xml:space="preserve"><value>All frames</value></data>
+<data name="AllHint" xml:space="preserve"><value>Capture the entire export range. For a full length of {0} frames, this means 0 through {1}.</value></data>
+<data name="OutOfRange" xml:space="preserve"><value>With {0} frames the last index is {1}. Correct the range or select All frames.</value></data>
+<data name="Direct" xml:space="preserve"><value>Save directly to PDF</value></data>
+<data name="Manage" xml:space="preserve"><value>Add to page manager</value></data>
+<data name="DirectHelp" xml:space="preserve"><value>To replace an existing PDF, select Replace PDF after capture.</value></data>
+<data name="ManageHelp" xml:space="preserve"><value>The first export suggests a file name. Adjust placement and K100 for all pages in the manager.</value></data>
+<data name="Automatic" xml:space="preserve"><value>Save or add automatically when all timeline frames arrive</value></data>
+<data name="AutoHelp" xml:space="preserve"><value>Canceling video export after the final frame cannot stop a new save or import. Confirm partial exports and replacements manually.</value></data>
+<data name="ManualHelp" xml:space="preserve"><value>After capture, check that video export succeeded before saving or adding pages.</value></data>
+<data name="PartialRange" xml:space="preserve"><value>Frames received: {0} (timeline length at setup: {1}). The host does not distinguish a subrange from cancellation.</value></data>
+<data name="Reopen" xml:space="preserve"><value>Reopen video export settings on the source timeline.</value></data>
+<data name="AddPages" xml:space="preserve"><value>Add captured pages</value></data>
+<data name="Added" xml:space="preserve"><value>Added {0} pages ({1} total).</value></data>
+<data name="OpenBook" xml:space="preserve"><value>Open page manager</value></data>
+<data name="BookTitle" xml:space="preserve"><value>YMMPrint page manager</value></data>
+<data name="BookLimit" xml:space="preserve"><value>The manager holds up to 100,000 pages. Remove saved pages to make room.</value></data>
+<data name="BookHelp" xml:space="preserve"><value>Add pages from other scenes. Closing this window keeps pages until YMM4 exits. The preview shows the source before placement.</value></data>
+<data name="PageRow" xml:space="preserve"><value>{0}   {1} / relative frame {2}</value></data>
+<data name="Dpi" xml:space="preserve"><value>{0:0.00} DPI</value></data>
+<data name="NoPreview" xml:space="preserve"><value>Preview unavailable</value></data>
+<data name="Up" xml:space="preserve"><value>Move up</value></data>
+<data name="Down" xml:space="preserve"><value>Move down</value></data>
+<data name="Remove" xml:space="preserve"><value>Remove page</value></data>
+<data name="Clear" xml:space="preserve"><value>Clear all pages</value></data>
+<data name="ConfirmClear" xml:space="preserve"><value>Discard all pages in the manager? Saved PDFs will be kept.</value></data>
+<data name="BookSettings" xml:space="preserve"><value>Settings for all pages (initially from the first capture)</value></data>
+<data name="Folder" xml:space="preserve"><value>Output folder</value></data>
+<data name="Browse" xml:space="preserve"><value>Browse…</value></data>
+<data name="Plan" xml:space="preserve"><value>Page numbers and file names (starting at 1)</value></data>
+<data name="PlanHelp" xml:space="preserve"><value>One file per line, e.g. 1-20=part1.pdf or *=all.pdf. Confirm each replacement before saving starts.</value></data>
+<data name="PlanError" xml:space="preserve"><value>Use first-last=name.pdf on each line. Check page numbers, duplicate names and invalid characters.</value></data>
+<data name="SaveParts" xml:space="preserve"><value>Save listed PDFs</value></data>
+<data name="BookConflict" xml:space="preserve"><value>A file or folder already uses this name and cannot be replaced. Check the destination and any completed lines.</value></data>
+<data name="Completed" xml:space="preserve"><value>Saved files: {0}</value></data>
+<data name="BookChanged" xml:space="preserve"><value>Pages changed. No pages were cleared.</value></data>
+<data name="OpenError" xml:space="preserve"><value>Could not show the page manager. Open it again from video export settings.</value></data>
+<data name="PickError" xml:space="preserve"><value>Could not browse folders. Enter the path manually.</value></data>
+<data name="Clearing" xml:space="preserve"><value>Cleaning up temporary images…</value></data>
+<data name="Replace" xml:space="preserve"><value>Replace PDF</value></data>
+<data name="ConfirmReplace" xml:space="preserve"><value>Check the export succeeded and the path is correct before selecting Replace PDF.</value></data>
+<data name="Recovery" xml:space="preserve"><value>Check the backup of the original PDF at {0}</value></data>
+<data name="ReplaceConflict" xml:space="preserve"><value>The original PDF has changed or is in use. Close it and retry, or restart video export if it has changed.</value></data>
+<data name="BookReplace" xml:space="preserve"><value>Replace this PDF? Choose No to cancel all files in this batch. File: {0}</value></data>
+</root>

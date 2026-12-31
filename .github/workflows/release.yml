@@ -1,0 +1,61 @@
+name: Draft release
+'on':
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  # Verify the tag target before delegating to the pinned workflow.
+  regression:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_type == 'tag' && github.event.created && !github.event.deleted && !github.event.forced)
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      DOTNET_GENERATE_ASPNET_CERTIFICATE: 'false'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check event commit and version before building
+        shell: pwsh
+        run: |
+          $head = git rev-parse HEAD
+          if ($LASTEXITCODE -or $head -cne $env:GITHUB_SHA) { throw 'Checkout mismatch' }
+          if ($env:GITHUB_EVENT_NAME -eq 'push') {
+            ./scripts/get-release-version.ps1 -Tag $env:GITHUB_REF_NAME -ReleaseTag
+            $commit = git rev-parse --verify "refs/tags/$($env:GITHUB_REF_NAME)^{commit}"
+            if ($LASTEXITCODE -or $commit -cne $head) { throw 'Tag/checkout mismatch' }
+          }
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '10.0.404'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13.5'
+      - name: Prepare independent test dependencies
+        run: python -m pip install -r tools/PrintQuality/requirements-ci.txt
+      - name: Validate package and synthetic PDF output
+        shell: pwsh
+        run: |
+          $version = '0.0.0-rehearsal'
+          if ($env:GITHUB_EVENT_NAME -eq 'push') {
+            $version = ./scripts/get-release-version.ps1 -Tag $env:GITHUB_REF_NAME -ReleaseTag
+          }
+          ./scripts/build-package.ps1 -OutputDir artifacts -Version $version
+
+  release:
+    needs: regression
+    # GitHub also checks the permission ceiling of the skipped draft job on dispatch.
+    # Inside this pinned workflow only draft can write. No product code runs in it.
+    permissions:
+      contents: write
+    uses: hazimeyou/DevelopmentSupport/.github/workflows/release.yml@2fefe0ffa98263aa15e44861ae6f9d7f8a4307a9
+    with:
+      expected-assets: '["YMMPrint.zip","YMMPrint.ymme"]'
+      runner: windows-2025
+      rehearsal: ${{ github.event_name == 'workflow_dispatch' }}
