@@ -24,12 +24,6 @@ export, check the path before clicking Replace PDF. For split output, confirm ea
 replacement before the job starts. The default is No. Pages in the manager start at 1.
 Enter one line per file, e.g. 1-20=part1.pdf.
 
-■ 配布ファイルの確認
-ZIP と YMMe の内容は同じです。導入前に配布元と版を確認し、PowerShell で
-Get-FileHash .\YMMPrint.ymme -Algorithm SHA256
-を実行し、同じ版の SHA256SUMS.txt の YMMPrint.ymme 行と照合してください。
-異なる場合は導入を中止してください。展開後のファイル一覧は SHA256.csv にあります。
-
 ■ インストール・更新・取り外し
 作業を保存して YMM4 を終了し、導入先を確認してください。関連付け先が不明な場合は開かないでください。
 更新する場合は YMMPrint 専用フォルダーを検索対象外へ退避し、古い DLL を混ぜないでください。

@@ -6,11 +6,9 @@ Export selected YMM4 timeline frames to a PDF, one frame per page. Collect pages
 
 ## Install
 
-Download **YMMPrint.ymme** from [Releases](https://github.com/hazimeyou/YMMPrint/releases). Verify its SHA-256 against `SHA256SUMS.txt` from the same release.
+Download **YMMPrint.ymme** from the [latest release](https://github.com/hazimeyou/YMMPrint/releases/latest) and double-click it to install.
 
-Save your work, close YMM4 and check the target installation. If another version is installed, move its dedicated folder outside YMM4's search path as a backup. **Double-click the YMMe file** and follow the prompts. You do not need the ZIP as well.
-
-[Verification and removal (Japanese)](GUIDE.ja.txt) · [Official installation instructions](https://manjubox.net/ymm4/faq/plugin/how_to_use/)
+[Updating and removing the plugin (Japanese)](GUIDE.ja.txt) · [Official installation instructions](https://manjubox.net/ymm4/faq/plugin/how_to_use/)
 
 ## Export a PDF
 

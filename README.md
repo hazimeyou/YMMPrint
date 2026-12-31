@@ -6,11 +6,9 @@ YMM4 のタイムラインから、指定したフレームを 1 枚ずつ PDF �
 
 ## インストール
 
-[リリース](https://github.com/hazimeyou/YMMPrint/releases)から **YMMPrint.ymme** を入手し、同じ版の `SHA256SUMS.txt` と SHA-256 が一致することを確認します。
+[リリース](https://github.com/hazimeyou/YMMPrint/releases/latest)から **YMMPrint.ymme** をダウンロードし、ダブルクリックして起動します。
 
-作業を保存して YMM4 を終了し、導入先を確認してください。別の版がある場合は専用フォルダーを退避します。**YMMe をダブルクリック**し、画面の案内に従ってください。ZIP の追加インストールは不要です。
-
-[確認と取り外しの手順](GUIDE.ja.txt) · [YMM4 公式の導入手順](https://manjubox.net/ymm4/faq/plugin/how_to_use/)
+[更新・取り外しの手順](GUIDE.ja.txt) · [YMM4 公式の導入手順](https://manjubox.net/ymm4/faq/plugin/how_to_use/)
 
 ## PDF を作る
 
