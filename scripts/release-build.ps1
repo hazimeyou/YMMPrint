@@ -37,7 +37,7 @@ if (![IO.Path]::IsPathFullyQualified($OutputDirectory) -or ![IO.Path]::IsPathFul
 # SHA-512 from https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/10.0/releases.json
 function Select-ReleaseSdk {
     $sdk = (Get-Content -LiteralPath 'global.json' -Raw | ConvertFrom-Json).sdk
-    if ($sdk.version -cne '10.0.404' -or $sdk.rollForward -cne 'disable') { throw 'Review SDK lock and digest' }
+    if ($sdk.version -cne '10.0.404' -or $sdk.rollForward -cne 'disable' -or $sdk.allowPrerelease -ne $false) { throw 'Review SDK lock and digest' }
     if (!(Get-Command dotnet -ErrorAction SilentlyContinue) -or !(dotnet --list-sdks | Where-Object { $_.StartsWith('10.0.404 [') })) {
         $archive = Join-Path $env:RUNNER_TEMP 'ymmprint-sdk-win-x64.zip'
         $install = Join-Path $env:RUNNER_TEMP 'ymmprint-dotnet'
@@ -53,13 +53,14 @@ function Select-ReleaseSdk {
     if ((dotnet --version) -cne $sdk.version) { throw 'Wrong .NET SDK' }
 }
 
-Push-Location $root
+# Keep SDK selection, build and provenance on the same pinned CLI.
+Push-Location $PSScriptRoot
 try {
     Select-ReleaseSdk
     $python = python -c 'import platform; print(platform.python_version())'
     if ($python -cne '3.13.5') { throw 'Unexpected Python version for the pinned shared workflow' }
-    python -m pip install -r tools/PrintQuality/requirements-ci.txt
-    ./scripts/build-package.ps1 -OutputDir artifacts -Version $Version
+    python -m pip install -r ../tools/PrintQuality/requirements-ci.txt
+    ./build-package.ps1 -OutputDir (Join-Path $root 'artifacts') -Version $Version
     $package = Join-Path $root 'artifacts/package'
 
     # Only the shared workflow writes BUILD-PROVENANCE.json and SHA256SUMS.txt.

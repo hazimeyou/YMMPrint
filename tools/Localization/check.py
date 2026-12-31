@@ -6,7 +6,7 @@ import string
 import xml.etree.ElementTree as ET
 
 here = Path(__file__).resolve().parent
-product = here.parents[1] / "ToolProbe"
+product = here.parents[1] / "YMMPrint"
 assets = product / "Localization"
 with (here / "Texts.csv").open(encoding="utf-8-sig", newline="") as source:
     header, *rows = csv.reader(source, strict=True)

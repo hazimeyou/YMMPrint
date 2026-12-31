@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="YMMPrint/YMMPrint.csproj" />
+  <Folder Name="/tests/">
+    <Project Path="tests/VideoOnlyChecks/VideoOnlyChecks.csproj" />
+  </Folder>
+</Solution>

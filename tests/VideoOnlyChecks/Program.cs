@@ -104,9 +104,16 @@ internal static class Program
             if (!(bool)version.GetMethod("TryParse")!.Invoke(null, values)!) throw new FormatException(name);
             return values[1]!;
         }
-        int Compare(string installed) =>
-            (int)version.GetMethod("CompareTo")!.Invoke(Parse("0.1.0"), [Parse(installed)])!;
-        if (Compare("0.1.0") != 0 || Compare("0.0.1-rc.1") <= 0) throw new InvalidDataException("Unexpected initial release version comparison");
-        Console.WriteLine($"PASS {url} {string.Join('-', expected)}, 0.1.0 vs itself: {Compare("0.1.0")}, vs same-base rc: {Compare("0.1.0-rc.1")}, vs 0.0.1-rc.1: {Compare("0.0.1-rc.1")}");
+        int Compare(object candidate, string installed) =>
+            (int)version.GetMethod("CompareTo")!.Invoke(candidate, [Parse(installed)])!;
+        var previous = Parse("0.1.0");
+        if (Compare(previous, "0.1.0") != 0 || Compare(previous, "0.0.1-rc.1") <= 0)
+            throw new InvalidDataException("Unexpected initial release version comparison");
+
+        var currentName = string.Join('-', expected);
+        if (Compare(current, currentName) != 0 || Compare(Parse("0.1.1"), "0.1.0") <= 0 ||
+            (currentName == "0.1.1" && Compare(current, "0.1.0") <= 0))
+            throw new InvalidDataException("Unexpected portal update comparison");
+        Console.WriteLine($"PASS {url} {currentName}, current vs 0.1.0: {Compare(current, "0.1.0")}");
     }
 }

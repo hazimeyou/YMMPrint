@@ -11,7 +11,10 @@ if not __debug__:
 root = Path(__file__).resolve().parents[1]
 build, release = [yaml.safe_load((root / ".github/workflows" / name).read_text(encoding="utf-8"))
                   for name in ("build.yml", "release.yml")]
-sdk = json.loads((root / "global.json").read_text(encoding="utf-8"))["sdk"]
+dev = json.loads((root / "global.json").read_text(encoding="utf-8"))["sdk"]
+assert dev == {"version": "10.0.400", "rollForward": "major", "allowPrerelease": False}
+sdk = json.loads((root / "scripts/global.json").read_text(encoding="utf-8"))["sdk"]
+assert sdk["allowPrerelease"] is False
 assert sdk["rollForward"] == "disable" and sdk["version"] == "10.0.404"
 assert set(build["on"]) == {"push", "pull_request", "workflow_dispatch"}
 assert "main" in build["on"]["push"]["branches"]
@@ -86,14 +89,16 @@ def in_order(script, fragments):
         position = script.index(fragment, position) + len(fragment)
 
 
-in_order(adapter, ("-Algorithm SHA512", "::ExtractToDirectory", "scripts/build-package.ps1 -OutputDir artifacts -Version $Version",
+in_order(adapter, ("-Algorithm SHA512", "::ExtractToDirectory", "Push-Location $PSScriptRoot", "Select-ReleaseSdk",
+                   "./build-package.ps1 -OutputDir (Join-Path $root 'artifacts') -Version $Version",
                    "foreach ($name in 'YMMPrint.zip', 'YMMPrint.ymme')", "Out-File -LiteralPath $ToolchainReport"))
 driver = (root / "scripts/build-package.ps1").read_text(encoding="utf-8")
-in_order(driver, ("get-repository.ps1", "tools/Localization/check.py", "scripts/fetch-ymm4-libs.ps1",
-                  '"-p:Version=$Version"', "dotnet restore ToolProbe/ToolProbe.csproj", "dotnet build ToolProbe/ToolProbe.csproj",
-                  '$product -cne "$Version+$source"', "scripts/test-release-guards.ps1",
-                  "scripts/package.ps1 -BuildDir $build -OutputDir $package -Version $Version",
-                  "dotnet build tools/VideoOnlyChecks/", "Test-VideoWriter $sdk LatestPatch", "scripts/test-package.ps1"))
-assert "python -I -B tools/VideoOnlyChecks/verify.py" in driver
+in_order(driver, ("get-repository.ps1", "Push-Location $PSScriptRoot", "if ((dotnet --version) -cne '10.0.404')",
+                  "../tools/Localization/check.py", "./fetch-ymm4-libs.ps1",
+                  '"-p:Version=$Version"', "dotnet restore ../YMMPrint/YMMPrint.csproj", "dotnet build ../YMMPrint/YMMPrint.csproj",
+                  '$product -cne "$Version+$source"', "./test-release-guards.ps1",
+                  "./package.ps1 -BuildDir $build -OutputDir $package -Version $Version",
+                  "dotnet build ../tests/VideoOnlyChecks/", "Test-VideoWriter $sdk LatestPatch", "./test-package.ps1"))
+assert "python -I -B ../tests/VideoOnlyChecks/verify.py" in driver
 assert "git archive" not in driver
 print("PASS read-only CI, standalone regression, pinned shared release, manual rehearsal and adapter order")

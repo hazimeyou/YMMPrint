@@ -6,10 +6,14 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>0.0.0-rehearsal</Version>
+    <Version>0.1.1</Version>
+    <YmmDir Condition="'$(YmmDir)' == ''">$(MSBuildProjectDirectory)\..\..\YMM4Refs</YmmDir>
+    <!-- Preserve the installed plugin identity and resource names across the project rename. -->
+    <AssemblyName>ToolProbe</AssemblyName>
+    <PackageId>ToolProbe</PackageId>
     <RootNamespace>YmmPrint.ToolProbe</RootNamespace>
     <!-- Keep symbols locally, without embedding the build user's PDB path in the distributed DLL. -->
-    <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildProjectDirectory)=/_/ToolProbe</PathMap>
+    <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildProjectDirectory)=/_/YMMPrint</PathMap>
     <PlatformTarget>x64</PlatformTarget>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>

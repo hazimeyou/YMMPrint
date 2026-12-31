@@ -2,19 +2,19 @@
 
 Windows x64 で展開済みの同じ配布物を使います。通常は `scripts/build-package.ps1` から実行します。YMM4 本体を起動せず、実際の SDK インターフェイスから WPF 設定パネルと動画ライターを呼び出します。テスト専用の書き込み可能な空ディレクトリを用意してください。元の原稿や既存 PDF は不要です。
 
-Use one verified, extracted package for both runs on Windows x64. Build `VideoOnlyChecks.csproj` in Release with the pinned SDK. Pass absolute paths to the matching SDK directory, the extracted plugin directory containing `ToolProbe.dll` and a **new** PDF in a disposable test directory. The final argument must match the selected repository name, `YMMPrint`.
+Use one verified, extracted package for both runs on Windows x64. From `scripts/`, build `../tests/VideoOnlyChecks/VideoOnlyChecks.csproj` in Release with the pinned SDK. Pass absolute paths to the matching SDK directory, the extracted plugin directory containing `ToolProbe.dll` and a **new** PDF in a disposable test directory. The final argument must match the selected repository name, `YMMPrint`.
 
 | SDK | Desktop runtime | dotnet option |
 | --- | --- | --- |
 | 4.57.0.1 | 10 | `--roll-forward LatestPatch` |
 | 4.58.0.0 | 11 | `--roll-forward LatestMajor` |
 
-Run the following commands for each row with its own PDF path. Use a runtime host where the option selects the listed major version. Install the test dependencies listed in `tools/PrintQuality/requirements-ci.txt` in your Python environment.
+From the repository root, run the following commands for each row with its own PDF path. Use a runtime host where the option selects the listed major version. Install the test dependencies listed in `tools/PrintQuality/requirements-ci.txt` in your Python environment.
 
 ```powershell
 dotnet --roll-forward $rollForward $checksDll $sdk $pluginDirectory $pdf $repository
 if ($LASTEXITCODE) { throw 'Writer checks failed' }
-python -I -B tools/VideoOnlyChecks/verify.py $pdf
+python -I -B tests/VideoOnlyChecks/verify.py $pdf
 if ($LASTEXITCODE) { throw 'PDF checks failed' }
 ```
 
